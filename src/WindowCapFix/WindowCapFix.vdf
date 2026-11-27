@@ -7,9 +7,9 @@
 	"publishedfileid"  "0"
 
 	// The built mod folder, not the source folder. Rebuild before uploading:
-	//   dotnet build src/WindowCap -c Release -o dist/WindowCap
-	"contentfolder"    "D:/Git/dsh/ps-window-close-fix/dist/WindowCap"
-	"previewfile"      "D:/Git/dsh/ps-window-close-fix/dist/WindowCap/preview.png"
+	//   dotnet build src/WindowCapFix -c Release -o dist/WindowCapFix
+	"contentfolder"    "D:/Git/dsh/ps-window-close-fix/dist/WindowCapFix"
+	"previewfile"      "D:/Git/dsh/ps-window-close-fix/dist/WindowCapFix/preview.png"
 
 	// 0 = public, 1 = friends only, 2 = hidden. First upload stays hidden until you tested it.
 	"visibility"       "2"

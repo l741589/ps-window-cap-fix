@@ -2,14 +2,14 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace WindowCap
+namespace WindowCapFix
 {
     /// <summary>
     /// Raises the game's floating-window cap (WindowsHandler._maxVisibleFloatingWindows).
     /// Native behaviour: 25; the oldest movable window is closed whenever the count exceeds it.
     /// This mod only changes the cap value; the game's counting/closing logic stays intact.
     /// </summary>
-    public sealed class WindowCapMod : IMod
+    public sealed class WindowCapFixMod : IMod
     {
         internal const int DefaultMax = 60;
         internal const int MinAllowed = 1;
@@ -34,32 +34,32 @@ namespace WindowCap
             }
             catch (Exception ex)
             {
-                Debug.LogError("[WindowCap] could not define config entries: " + ex);
+                Debug.LogError("[WindowCapFix] could not define config entries: " + ex);
             }
         }
 
         public void OnEnable()
         {
-            WindowCapRunner.Ensure();
-            WindowCapRunner.ApplyNow();
-            Debug.Log("[WindowCap] enabled; desired max visible windows = " + DesiredMax);
+            WindowCapFixRunner.Ensure();
+            WindowCapFixRunner.ApplyNow();
+            Debug.Log("[WindowCapFix] enabled; desired max visible windows = " + DesiredMax);
         }
 
         private static void OnLimitChanged(int value)
         {
-            Debug.Log("[WindowCap] config applied: max visible windows = " + DesiredMax);
-            WindowCapRunner.ApplyNow();
+            Debug.Log("[WindowCapFix] config applied: max visible windows = " + DesiredMax);
+            WindowCapFixRunner.ApplyNow();
         }
 
         public void OnDisable()
         {
-            WindowCapRunner.Stop();
+            WindowCapFixRunner.Stop();
             WindowsHandler handler = WindowsHandler.current;
             if (handler != null)
             {
                 handler._maxVisibleFloatingWindows = NativeMax;
             }
-            Debug.Log("[WindowCap] disabled; restored native limit " + NativeMax);
+            Debug.Log("[WindowCapFix] disabled; restored native limit " + NativeMax);
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace WindowCap
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning("[WindowCap] could not read config value: " + ex.Message);
+                    Debug.LogWarning("[WindowCapFix] could not read config value: " + ex.Message);
                     return DefaultMax;
                 }
 
@@ -98,11 +98,11 @@ namespace WindowCap
         }
     }
 
-    internal sealed class WindowCapRunner : MonoBehaviour
+    internal sealed class WindowCapFixRunner : MonoBehaviour
     {
         private const float PollInterval = 0.5f;
 
-        private static WindowCapRunner instance;
+        private static WindowCapFixRunner instance;
         private float nextPoll;
         private int lastApplied = int.MinValue;
 
@@ -112,9 +112,9 @@ namespace WindowCap
             {
                 return;
             }
-            GameObject go = new GameObject("WindowCapRunner");
+            GameObject go = new GameObject("WindowCapFixRunner");
             UnityEngine.Object.DontDestroyOnLoad(go);
-            instance = go.AddComponent<WindowCapRunner>();
+            instance = go.AddComponent<WindowCapFixRunner>();
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -141,7 +141,7 @@ namespace WindowCap
                 return;
             }
 
-            int desired = WindowCapMod.DesiredMax;
+            int desired = WindowCapFixMod.DesiredMax;
             if (handler._maxVisibleFloatingWindows == desired)
             {
                 return;
@@ -152,7 +152,7 @@ namespace WindowCap
             if (instance != null && instance.lastApplied != desired)
             {
                 instance.lastApplied = desired;
-                Debug.Log("[WindowCap] max visible floating windows: " + previous + " -> " + desired);
+                Debug.Log("[WindowCapFix] max visible floating windows: " + previous + " -> " + desired);
             }
         }
 

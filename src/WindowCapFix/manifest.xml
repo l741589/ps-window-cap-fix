@@ -7,6 +7,6 @@
   <Description>可配置同时打开的浮动窗口上限（原版 25，默认 60，范围 1–1000，输入框填写）。只修改上限数值，不改变游戏原有的计数与关闭逻辑；在模组配置页填写并应用后立即生效。 / Configurable cap on simultaneously open floating windows (native 25, default 60, range 1–1000, typed into an input field). Only the cap value is changed; the game's counting and closing logic is untouched. Takes effect immediately after applying it on the mod config page.</Description>
   <GameVersions><Version>0.46D</Version></GameVersions>
   <Prerequisites/>
-  <Assemblies><Assembly>WindowCap.dll</Assembly></Assemblies>
+  <Assemblies><Assembly>WindowCapFix.dll</Assembly></Assemblies>
   <Capabilities/>
 </Mod>
