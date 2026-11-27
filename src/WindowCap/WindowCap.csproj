@@ -35,4 +35,11 @@
     </Reference>
   </ItemGroup>
 
+  <!-- Package files: `dotnet build -c Release -o dist/WindowCap` produces a complete mod folder. -->
+  <ItemGroup>
+    <None Update="manifest.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="preview.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="README.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

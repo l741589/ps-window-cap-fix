@@ -1,0 +1,22 @@
+"workshopitem"
+{
+	"appid"            "4348910"
+
+	// "0" = create a new Workshop item. After the first upload steamcmd prints the
+	// new id and writes it back here; never reset it to 0 again or you get a duplicate.
+	"publishedfileid"  "0"
+
+	// The built mod folder, not the source folder. Rebuild before uploading:
+	//   dotnet build src/WindowCap -c Release -o dist/WindowCap
+	"contentfolder"    "D:/Git/dsh/ps-window-close-fix/dist/WindowCap"
+	"previewfile"      "D:/Git/dsh/ps-window-close-fix/dist/WindowCap/preview.png"
+
+	// 0 = public, 1 = friends only, 2 = hidden. First upload stays hidden until you tested it.
+	"visibility"       "2"
+
+	"title"            "窗口上限修复 / Window Cap Fix"
+
+	"description"      "[b]窗口上限修复 / Window Cap Fix[/b]\n[h1]中文[/h1]\n游戏每帧统计「可移动窗口」，超过 25 个就会关掉最早打开的那个，于是机器/容器小面板开多了会莫名其妙消失。本模组只把那个上限改成可配置值，游戏的计数、关闭、清理逻辑全部保留。\n[list]\n[*]默认 [b]60[/b]（原版 25），可配置 [b]1–1000[/b]\n[*]设置位置：[b]模组 → 窗口上限修复 → 设置[/b]，输入框填整数，回车或点「应用」立即生效\n[*]大于 1000 按 1000 处理；0、负数、非数字回落到 60\n[*]禁用模组后，当前场景的上限恢复原版 25\n[*]不修改存档；配置保存在游戏用户目录，不影响存档与其他模组\n[/list]\n[b]注意[/b]：上限越高，同时渲染的面板越多，可能掉帧并占满 letterbox 停靠区，请按机器情况调整。本模组每 0.5 秒校验一次上限，与其他修改同一上限的模组同时使用时[b]以本模组为准[/b]。\n[h1]English[/h1]\nFixes the \"oldest movable window closes automatically once more than 25 are open\" problem: only the cap becomes configurable, the game's counting and closing logic stays untouched.\n[list]\n[*]Default [b]60[/b] (native 25), configurable [b]1–1000[/b]\n[*]Setting: [b]Mods → Window Cap Fix → Settings[/b] (input field); press Enter or Apply\n[*]Values above 1000 clamp to 1000; 0, negative or non-numeric fall back to 60\n[*]Disabling the mod restores the native cap of 25\n[*]No save-file changes; settings live in the game's user folder\n[/list]\n[b]Note[/b]: a higher cap means more panels rendered at once (possible frame-rate cost). The cap is re-asserted every 0.5 s, so it wins over other mods that change the same cap."
+
+	"changenote"       "首版：可配置浮动窗口上限（默认 60）/ First release: configurable floating-window cap (default 60)"
+}
